@@ -364,6 +364,10 @@ impl<'a> Lower<'a> {
 
     /// Whether SM 6.2 native 16-bit `half` codegen is active for this shader.
     pub(crate) fn native_f16_on(&self) -> bool {
+        #[cfg(test)]
+        if let Some(on) = super::TEST_NATIVE_FP16.get() {
+            return on && !f16_nearest_on();
+        }
         super::super::native_fp16() && !f16_nearest_on()
     }
 

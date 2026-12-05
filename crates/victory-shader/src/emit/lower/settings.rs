@@ -243,6 +243,12 @@ pub fn host_native_fp16() -> bool {
 
 #[cfg(test)]
 thread_local! {
+    /// A test's choice for [`Lower::native_f16_on`], for its thread only.
+    pub(crate) static TEST_NATIVE_FP16: std::cell::Cell<Option<bool>> = const { std::cell::Cell::new(None) };
+}
+
+#[cfg(test)]
+thread_local! {
     /// A test's choice for [`host_rdna`], for its thread only.
     pub(crate) static TEST_RDNA: std::cell::Cell<Option<u32>> = const { std::cell::Cell::new(None) };
 }
