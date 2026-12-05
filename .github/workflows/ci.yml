@@ -39,7 +39,9 @@ jobs:
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       # Includes xtask's repository_passes_policy, the asset-policy check.
-      - run: cargo test --workspace --locked
+      # The timeline, table and pipeline tests share process state and timing;
+      # run them one at a time, as the diagnostics job does.
+      - run: cargo test --workspace --locked -- --test-threads=1
 
   test-diagnostics:
     name: Diagnostics tests
