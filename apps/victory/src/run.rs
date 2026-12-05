@@ -288,6 +288,15 @@ pub fn run(
         save_profile,
         saves_dir.display()
     );
+    // Last run's saves kept before this one touches them: a launch is the
+    // only moment the layer knows a session is about to start.
+    if execute && std::env::var("VICTORY_SAVE_BACKUPS").ok().as_deref() != Some("0") {
+        match victory_hle::profiles::backup_saves(&title_data_dir, &raw_profile) {
+            Ok(Some(backup)) => println!("saves backup   {}", backup.display()),
+            Ok(None) => {}
+            Err(error) => tracing::warn!(%error, profile = %save_profile, "could not back up saves before launch"),
+        }
+    }
     // The console's fixed drives: the package as `G:`, temporary files `T:`.
     victory_hle::modules::files::mount_at('G', title_dir);
     let temp = cfg.data_subdir(&format!("{:08X}/temp", title.id))?;
